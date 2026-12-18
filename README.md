@@ -44,10 +44,15 @@ This project aims to analyze Airbnb data using MongoDB Atlas, perform data clean
     ```
 
 3. **Set Up Environment Variables**:
-    - Create a `.env` file in the root directory and add your MongoDB connection string:
-    ```plaintext
-    MONGO_URI=mongodb+srv://<username>:<password>@<cluster-url>/test?retryWrites=true&w=majority
+    - Copy the template and add your own MongoDB Atlas connection string:
+    ```bash
+    cp .env.example .env
     ```
+    ```plaintext
+    MONGO_URI=mongodb+srv://<username>:<password>@<cluster-url>/?retryWrites=true&w=majority
+    ```
+    - `Airbnb_Analysis.ipynb` reads `MONGO_URI` with `python-dotenv` and stops with a clear error if it is missing.
+    - `.env` is listed in `.gitignore`. Never commit real credentials or paste them into the notebook.
 
 ## Running the Project
 
